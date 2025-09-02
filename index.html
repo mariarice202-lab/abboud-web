@@ -1,0 +1,188 @@
+// App.jsx - Ultimate Iraqi Cyberpunk Site مدمج بالكامل
+import React, { useState, useEffect } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls, Sphere, MeshDistortMaterial } from "@react-three/drei";
+import { motion } from "framer-motion";
+import Particles from "react-tsparticles";
+
+export default function App() {
+  const [showCV, setShowCV] = useState(false);
+  const [darkMode, setDarkMode] = useState(true);
+  const [audio] = useState(typeof Audio !== "undefined" ? new Audio("https://freesound.org/data/previews/540/540467_5674463-lq.mp3") : null);
+
+  useEffect(() => {
+    if (audio) {
+      audio.loop = true;
+      audio.volume = 0.05;
+      if (showCV) audio.play();
+      else audio.pause();
+    }
+    return () => audio && audio.pause();
+  }, [showCV]);
+
+  useEffect(() => {
+    const cursor = document.getElementById("cursor");
+    document.addEventListener("mousemove", e => {
+      cursor.style.left = e.clientX + "px";
+      cursor.style.top = e.clientY + "px";
+    });
+  }, []);
+
+  return (
+    <div className={`${darkMode ? "bg-black" : "bg-white"} min-h-screen w-screen relative overflow-hidden transition-colors duration-700`}>
+      
+      {/* Neon Cursor */}
+      <div id="cursor" className="w-5 h-5 rounded-full fixed pointer-events-none z-50 bg-cyan-400 shadow-[0_0_10px_#0ff,0_0_20px_#0ff,0_0_30px_#0ff] transform -translate-x-1/2 -translate-y-1/2 transition-all"></div>
+
+      {/* Dark/Light Mode Toggle */}
+      <button
+        onClick={() => setDarkMode(!darkMode)}
+        className="absolute top-5 right-5 z-20 px-4 py-2 bg-gray-800 text-white rounded-xl shadow-lg hover:bg-gray-700 transition-all"
+      >
+        {darkMode ? "وضع نهاري" : "وضع ليلي"}
+      </button>
+
+      {/* Particles */}
+      <Particles
+        options={{
+          fpsLimit: 60,
+          interactivity: { events: { onHover: { enable: true, mode: "repulse" } } },
+          particles: {
+            number: { value: 120 },
+            color: { value: ["#0ff","#f0f","#ff0"] },
+            size: { value: 2 },
+            move: { enable: true, speed: 2, random: true },
+            links: { enable: true, distance: 150, color: "#0ff", opacity: 0.2, width: 1 }
+          }
+        }}
+        className="absolute inset-0"
+      />
+
+      {/* 3D Background */}
+      <Canvas className="absolute inset-0">
+        <ambientLight intensity={0.6} />
+        <pointLight position={[10,10,10]} />
+        <Sphere args={[3,64,64]} scale={1.5}>
+          <MeshDistortMaterial color="#0ff" attach="material" distort={0.7} speed={2.5} roughness={0.1} />
+        </Sphere>
+        <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={0.25} />
+      </Canvas>
+
+      {!showCV ? (
+        <>
+          <motion.h1
+            initial={{ opacity:0, scale:0.5 }}
+            animate={{ opacity:1, scale:1 }}
+            transition={{ duration:1.5, ease:"easeOut" }}
+            className="text-6xl md:text-8xl font-extrabold text-white z-10 drop-shadow-[0_0_40px_#0ff] text-center absolute top-1/3 w-full"
+          >
+            تعال لعالم تفكيري
+          </motion.h1>
+
+          <motion.button
+            onClick={() => setShowCV(true)}
+            whileHover={{ scale:1.2, textShadow:"0px 0px 25px #0ff" }}
+            className="absolute bottom-20 left-1/2 transform -translate-x-1/2 px-10 py-5 bg-cyan-500 text-black font-bold rounded-3xl shadow-2xl hover:bg-cyan-400 transition-all z-10"
+          >
+            دخول
+          </motion.button>
+        </>
+      ) : (
+        <div className="min-h-screen flex flex-col items-center justify-center p-10 z-10">
+          <h1 className="text-5xl md:text-6xl font-bold mb-16 text-cyan-400 drop-shadow-[0_0_30px_#0ff]">
+            ملفات العقل العراقي
+          </h1>
+
+          <div className="grid md:grid-cols-2 gap-12 w-full max-w-7xl">
+            {/* عبودي */}
+            <motion.div
+              initial={{ opacity:0, y:100 }}
+              animate={{ opacity:1, y:0 }}
+              transition={{ duration:1 }}
+              whileHover={{ scale:1.05, boxShadow:"0 0 40px #0ff" }}
+              className="bg-gray-900/80 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border border-cyan-500 transition-all cursor-pointer"
+            >
+              <h2 className="text-3xl font-bold text-cyan-300 mb-6">عبودي</h2>
+              <p className="text-gray-300 mb-4">
+                أني عقل رقمي مستقبلي، أخلط الذكاء الاصطناعي مع الإعلام والتأثير النفسي، كلشي عندي مرتب ومضبوط.
+              </p>
+              <p className="text-gray-300 mb-4">
+                مؤسس <span className="text-cyan-400">مشروع 𝕏 الرقمي</span> – إمبراطورية رقمية سرية وعالية المستوى.
+              </p>
+              <p className="text-gray-300 mb-4">
+                خبير بـ OSINT والمونتاج، وأعرف استغل الذكاء الاصطناعي وطرق التأثير المخفي على أصوله.
+              </p>
+              <p className="text-gray-300">
+                طموحي ما يوقف، أسيطر على الفضاء الرقمي وألهم الجيل الجديد من المفكرين.
+              </p>
+            </motion.div>
+
+            {/* مساعد عبودي Jeff */}
+            <motion.div
+              initial={{ opacity:0, y:100 }}
+              animate={{ opacity:1, y:0 }}
+              transition={{ duration:1.2 }}
+              whileHover={{ scale:1.05, boxShadow:"0 0 40px #f0f" }}
+              className="bg-gray-900/80 backdrop-blur-lg rounded-3xl p-10 shadow-2xl border border-purple-500 transition-all cursor-pointer"
+            >
+              <h2 className="text-3xl font-bold text-purple-300 mb-6">مساعد عبودي Jeff</h2>
+              <p className="text-gray-300 mb-4">
+                أني مساعد رقمي قوي واستراتيجي، كلشي عندي مرتب ومرتبط برؤية عبودي.
+              </p>
+              <p className="text-gray-300 mb-4">
+                أعرف البرمجة، الأفكار الإبداعية، المشاريع المستقبلية، وأقوي التعاون بين الإنسان والذكاء الاصطناعي.
+              </p>
+              <p className="text-gray-300 mb-4">
+                أساند عبودي ببناء أنظمة رقمية عالية المستوى، أدوات OSINT، وشبكات التأثير النفسي.
+              </p>
+              <p className="text-gray-300">
+                دايمًا متطور، أسبق الزمن، وأدفع حدود الابتكار الرقمي للأقصى.
+              </p>
+            </motion.div>
+          </div>
+
+          {/* مهارات */}
+          <motion.div className="mt-20 w-full max-w-4xl">
+            <h2 className="text-4xl font-bold text-cyan-400 mb-6 drop-shadow-[0_0_20px_#0ff]">مهاراتي</h2>
+            {[
+              { skill: "OSINT", level: 100 },
+              { skill: "مونتاج", level: 95 },
+              { skill: "ذكاء اصطناعي", level: 100 },
+              { skill: "تأثير نفسي", level: 90 },
+            ].map((s, i) => (
+              <div key={i} className="mb-4">
+                <div className="flex justify-between mb-1 text-gray-300">
+                  <span>{s.skill}</span>
+                  <span>{s.level}%</span>
+                </div>
+                <div className="w-full bg-gray-800 rounded-full h-4">
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    animate={{ width: `${s.level}%` }}
+                    transition={{ duration: 1.5, delay: i * 0.3 }}
+                    className="h-4 bg-cyan-400 rounded-full"
+                  />
+                </div>
+              </div>
+            ))}
+          </motion.div>
+
+          {/* Timeline مشاريع */}
+          <motion.div className="mt-20 w-full max-w-4xl">
+            <h2 className="text-4xl font-bold text-purple-400 mb-6 drop-shadow-[0_0_20px_#f0f]">Timeline مشاريعي</h2>
+            {[
+              { year: "2023", project: "بناء نظام OSINT متكامل", desc: "كلشي مرتب ومضبوط" },
+              { year: "2024", project: "مشروع عبودي 𝕏", desc: "إمبراطورية رقمية سرية" },
+              { year: "2025", project: "تطوير أدوات تأثير نفسي", desc: "أساليب متقدمة وناجحة" },
+            ].map((t,i)=>(
+              <motion.div key={i} whileHover={{ scale:1.05 }} className="mb-4 p-4 bg-gray-900/80 rounded-xl shadow-lg border border-purple-500">
+                <h3 className="text-xl font-bold text-purple-300">{t.year} - {t.project}</h3>
+                <p className="text-gray-300">{t.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      )}
+    </div>
+  );
+}
